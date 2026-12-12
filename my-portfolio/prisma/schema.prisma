@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id               Int      @id @default(1)
+  name             String   @default("Your Name")
+  role             String   @default("Full-Stack Developer")
+  bio              String   @default("Building clean, scalable web applications.")
+  email            String   @default("hello@example.com")
+  location         String?
+  avatarUrl        String?
+  resumeUrl        String?
+  githubUrl        String?
+  linkedinUrl      String?
+  accentColor      String   @default("indigo")
+  availableForWork Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  imageUrl    String?
+  liveUrl     String?
+  repoUrl     String?
+  tags        String[] @default([])
+  createdAt   DateTime @default(now())
+}
+
+model TechStack {
+  id        String   @id @default(cuid())
+  name      String
+  category  String
+  createdAt DateTime @default(now())
+}
+
+model Experience {
+  id          String   @id @default(cuid())
+  company     String
+  role        String
+  period      String
+  description String
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
